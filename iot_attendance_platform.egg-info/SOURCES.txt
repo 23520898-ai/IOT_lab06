@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+iot_attendance_platform.egg-info/PKG-INFO
+iot_attendance_platform.egg-info/SOURCES.txt
+iot_attendance_platform.egg-info/dependency_links.txt
+iot_attendance_platform.egg-info/requires.txt
+iot_attendance_platform.egg-info/top_level.txt

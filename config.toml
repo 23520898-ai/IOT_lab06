@@ -1,0 +1,36 @@
+[kafka]
+bootstrap_servers = "localhost:9092"
+auto_offset_reset = "earliest"
+enable_auto_commit = true
+fetch_max_bytes = 9000000
+fetch_max_wait_ms = 10000
+max_request_size = 9000000
+
+[kafka.topics]
+send_image = "send_image"
+receive_result = "receive_result"
+test = "TEST"
+
+[database]
+db_file = "attendance.db"
+
+[flask]
+debug = false
+host = "0.0.0.0"
+port = 5000
+
+[camera]
+device_id = 0
+send_interval_seconds = 60
+frame_scale_factor = 1.0
+
+[deepface]
+model_name = "VGG-Face"
+detector_backend = "opencv"
+enforce_detection = false
+align = true
+normalization = "base"
+
+[logging]
+level = "INFO"
+format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

@@ -1,0 +1,74 @@
+Metadata-Version: 2.4
+Name: iot-attendance-platform
+Version: 1.0.0
+Summary: IoT Attendance Platform with Kafka and Face Recognition using DeepFace
+Author-email: Your Name <your.email@example.com>
+License-Expression: MIT
+Project-URL: Homepage, https://github.com/yourusername/iot-attendance-platform
+Project-URL: Repository, https://github.com/yourusername/iot-attendance-platform.git
+Project-URL: Documentation, https://github.com/yourusername/iot-attendance-platform/blob/main/README.md
+Project-URL: Bug Tracker, https://github.com/yourusername/iot-attendance-platform/issues
+Keywords: iot,attendance,face-recognition,kafka,deepface
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Topic :: Scientific/Engineering :: Image Recognition
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: Flask>=2.3.0
+Requires-Dist: kafka-python>=2.0.2
+Requires-Dist: opencv-python>=4.7.0
+Requires-Dist: numpy>=1.21.0
+Requires-Dist: deepface>=0.0.75
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: isort>=5.12.0; extra == "dev"
+
+# Hướng Dẫn Cài Đặt và Demo Sử Dụng Kafka
+
+## 1. Cài Đặt Các Thư Viện
+
+## 2. Cấu Hình Địa Chỉ IP trong các file:
+- config.py
+- docker-compose.yml
+
+## 3. Cài Đặt Kafka và Zookeeper
+```bash
+docker-compose -f docker-compose.yml up -d
+```
+## 4. Connect to Kafka shell
+```bash
+docker exec -it  kafka bin/bash
+cd /opt/kafka/bin
+```
+## 5. Kiểm tra danh sách các Topic đã tạo
+```bash
+kafka-topics.sh --list --zookeeper zookeeper:2181
+```
+## 6. Test gửi nhận dữ liệu
+Khi chạy 2 file dưới, Topic TEST sẽ được tạo tự động
+```bash
+python test_send.py
+python test_receive.py
+```
+## 7. Demo gửi nhận hình ảnh
+Khi chạy 2 file dưới, Topic send_image và receive_result sẽ được tạo tự động
+```bash
+python recognize.py
+python send_image.py
+```
+## 8. Một số câu lệnh với Kafka
+```bash
+kafka-topics.sh --create --zookeeper zookeeper:2181 --replication-factor 1 --partitions 1 --topic send_image
+
+kafka-topics.sh --create --zookeeper zookeeper:2181 --replication-factor 1 --partitions 1 --topic receive_result
+```
